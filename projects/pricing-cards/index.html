@@ -1,69 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pricing Plans</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plans &amp; Pricing — Simple SaaS</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>Simple, Transparent Pricing</h1>
-            <p>Choose the plan that works for you</p>
-        </header>
-
-        <div class="toggle">
-            <span class="active">Monthly</span>
-            <span>Yearly</span>
-        </div>
-
-        <div class="cards">
-            <div class="card">
-                <h2>Starter</h2>
-                <div class="price"><span>$</span>9<span>/mo</span></div>
-                <p class="desc">For individuals getting started</p>
-                <ul>
-                    <li>✓ 1 Project</li>
-                    <li>✓ 5GB Storage</li>
-                    <li>✓ Basic Support</li>
-                    <li class="muted">✗ Team Members</li>
-                    <li class="muted">✗ Analytics</li>
-                </ul>
-                <a href="#" class="btn">Get Started</a>
-            </div>
-
-            <div class="card popular">
-                <span class="badge">Most Popular</span>
-                <h2>Pro</h2>
-                <div class="price"><span>$</span>29<span>/mo</span></div>
-                <p class="desc">For growing teams</p>
-                <ul>
-                    <li>✓ Unlimited Projects</li>
-                    <li>✓ 50GB Storage</li>
-                    <li>✓ Priority Support</li>
-                    <li>✓ 5 Team Members</li>
-                    <li class="muted">✗ Analytics</li>
-                </ul>
-                <a href="#" class="btn">Start Free Trial</a>
-            </div>
-
-            <div class="card">
-                <h2>Enterprise</h2>
-                <div class="price"><span>$</span>99<span>/mo</span></div>
-                <p class="desc">For large organizations</p>
-                <ul>
-                    <li>✓ Unlimited Everything</li>
-                    <li>✓ 500GB Storage</li>
-                    <li>✓ 24/7 Support</li>
-                    <li>✓ Unlimited Members</li>
-                    <li>✓ Advanced Analytics</li>
-                </ul>
-                <a href="#" class="btn">Contact Sales</a>
-            </div>
-        </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">⚡ Flowbit</div>
+      <nav>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
     </div>
+  </header>
 
+  <main>
+    <section class="hero">
+      <h1>Pick a plan that fits</h1>
+      <p>Start free for 14 days. No card required. Cancel anytime.</p>
+
+      <!-- billing toggle -->
+      <div class="billing-toggle">
+        <span class="label" id="label-monthly">Monthly</span>
+        <label class="toggle">
+          <input type="checkbox" id="billing-switch">
+          <span class="slider"></span>
+        </label>
+        <span class="label" id="label-yearly">
+          Yearly
+          <span class="save-badge" id="save-badge">2 months free</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- pricing cards -->
+    <section class="pricing-grid" id="pricing">
+
+      <article class="card">
+        <h2>Starter</h2>
+        <p class="desc">For side projects &amp; testing the waters.</p>
+        <div class="price">
+          <span class="currency">$</span><span class="amount" data-monthly="9" data-yearly="7">9</span><span class="per">/mo</span>
+        </div>
+        <ul class="features">
+          <li>1 project</li>
+          <li>5GB storage</li>
+          <li>Community support</li>
+          <li>Basic analytics</li>
+        </ul>
+        <a href="#" class="btn">Get started</a>
+      </article>
+
+      <article class="card card-featured">
+        <div class="ribbon">Most popular</div>
+        <h2>Pro</h2>
+        <p class="desc">For growing teams that need more juice.</p>
+        <div class="price">
+          <span class="currency">$</span><span class="amount" data-monthly="29" data-yearly="23">29</span><span class="per">/mo</span>
+        </div>
+        <ul class="features">
+          <li>10 projects</li>
+          <li>100GB storage</li>
+          <li>Priority support</li>
+          <li>Advanced analytics</li>
+          <li>Custom domains</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Start Pro trial</a>
+      </article>
+
+      <article class="card">
+        <h2>Enterprise</h2>
+        <p class="desc">For orgs that need scale &amp; control.</p>
+        <div class="price">
+          <span class="currency">$</span><span class="amount" data-monthly="99" data-yearly="79">99</span><span class="per">/mo</span>
+        </div>
+        <ul class="features">
+          <li>Unlimited projects</li>
+          <li>1TB storage</li>
+          <li>Dedicated support</li>
+          <li>SSO &amp; audit logs</li>
+          <li>SLA guarantee</li>
+        </ul>
+        <a href="#" class="btn">Contact sales</a>
+      </article>
+
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <h2>Frequently asked</h2>
+
+      <div class="faq-item">
+        <details>
+          <summary>Can I switch plans later?</summary>
+          <p>Yep — upgrade or downgrade anytime. Changes prorate automatically on your next invoice.</p>
+        </details>
+      </div>
+
+      <div class="faq-item">
+        <details>
+          <summary>Is there a free trial?</summary>
+          <p>Every paid plan starts with a 14-day trial. No credit card needed to begin.</p>
+        </details>
+      </div>
+
+      <div class="faq-item">
+        <details>
+          <summary>What payment methods do you take?</summary>
+          <p>All major cards, plus bank transfer on annual plans for Enterprise.</p>
+        </details>
+      </div>
+
+      <div class="faq-item">
+        <details>
+          <summary>Do you offer student / non-profit discounts?</summary>
+          <p>We do — email support@flowbit.dev with proof and we'll sort you out.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Flowbit · Built by Bayu</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

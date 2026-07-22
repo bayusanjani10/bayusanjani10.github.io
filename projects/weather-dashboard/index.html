@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="app-header">
+      <h1>🌦️ Weather Dashboard</h1>
+      <p class="hint">Search a city to see current conditions &amp; a 5-day forecast.</p>
+    </header>
+
+    <!-- search -->
+    <div class="search-bar">
+      <input type="text" id="city-input" placeholder="Try Tokyo, London, Jakarta..." autocomplete="off">
+      <button id="search-btn">Search</button>
+      <button id="unit-toggle" title="Switch units">°C</button>
+    </div>
+
+    <!-- recent searches -->
+    <div id="recent-wrap" class="recent-wrap" hidden>
+      <span class="recent-label">Recent:</span>
+      <div id="recent-list" class="recent-list"></div>
+    </div>
+
+    <!-- loading skeleton -->
+    <div id="skeleton" class="skeleton" hidden>
+      <div class="skel skel-main"></div>
+      <div class="skel-row">
+        <div class="skel skel-day"></div>
+        <div class="skel skel-day"></div>
+        <div class="skel skel-day"></div>
+        <div class="skel skel-day"></div>
+        <div class="skel skel-day"></div>
+      </div>
+    </div>
+
+    <!-- not found message -->
+    <div id="not-found" class="not-found" hidden>
+      <span class="nf-emoji">🔍</span>
+      <p>City not found.</p>
+      <small>Try one of: Tokyo, London, New York, Jakarta, Sydney, Paris, Dubai, Singapore</small>
+    </div>
+
+    <!-- results render here -->
+    <main id="result" class="result"></main>
+
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2025 · Built by Bayu · Data is hardcoded for demo purposes</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

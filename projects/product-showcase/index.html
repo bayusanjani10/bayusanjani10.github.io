@@ -1,116 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Showcase</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GadgetHub — Tech Picks</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>Featured Products</h1>
-            <p>Handpicked items you'll love</p>
-        </header>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">🎧 GadgetHub</div>
+      <div class="search-wrap">
+        <input type="text" id="search" placeholder="Search products..." autocomplete="off">
+      </div>
+      <div class="cart" id="cart">
+        🛒 Cart <span class="cart-badge" id="cart-badge">0</span>
+      </div>
+    </div>
+  </header>
 
-        <div class="grid">
+  <main class="container">
 
-            <div class="product">
-                <div class="img-area blue">
-                    <span class="product-emoji">🎧</span>
-                </div>
-                <div class="info">
-                    <span class="category">Audio</span>
-                    <h3>Wireless Headphones</h3>
-                    <div class="stars">★★★★★</div>
-                    <div class="price-row">
-                        <span class="price">$89</span>
-                        <span class="old-price">$129</span>
-                    </div>
-                    <button class="add-btn">Add to Cart</button>
-                </div>
-            </div>
-
-            <div class="product">
-                <div class="img-area green">
-                    <span class="product-emoji">⌚</span>
-                </div>
-                <div class="info">
-                    <span class="category">Wearable</span>
-                    <h3>Smart Watch Pro</h3>
-                    <div class="stars">★★★★☆</div>
-                    <div class="price-row">
-                        <span class="price">$199</span>
-                    </div>
-                    <button class="add-btn">Add to Cart</button>
-                </div>
-            </div>
-
-            <div class="product">
-                <div class="img-area orange">
-                    <span class="product-emoji">📷</span>
-                </div>
-                <div class="info">
-                    <span class="category">Camera</span>
-                    <h3>Mirrorless Camera</h3>
-                    <div class="stars">★★★★★</div>
-                    <div class="price-row">
-                        <span class="price">$549</span>
-                        <span class="old-price">$699</span>
-                    </div>
-                    <button class="add-btn">Add to Cart</button>
-                </div>
-            </div>
-
-            <div class="product">
-                <div class="img-area purple">
-                    <span class="product-emoji">🖱️</span>
-                </div>
-                <div class="info">
-                    <span class="category">Accessories</span>
-                    <h3>Wireless Mouse</h3>
-                    <div class="stars">★★★★☆</div>
-                    <div class="price-row">
-                        <span class="price">$29</span>
-                    </div>
-                    <button class="add-btn">Add to Cart</button>
-                </div>
-            </div>
-
-            <div class="product">
-                <div class="img-area pink">
-                    <span class="product-emoji">📱</span>
-                </div>
-                <div class="info">
-                    <span class="category">Mobile</span>
-                    <h3>Phone Stand Deluxe</h3>
-                    <div class="stars">★★★★★</div>
-                    <div class="price-row">
-                        <span class="price">$19</span>
-                        <span class="old-price">$25</span>
-                    </div>
-                    <button class="add-btn">Add to Cart</button>
-                </div>
-            </div>
-
-            <div class="product">
-                <div class="img-area teal">
-                    <span class="product-emoji">💻</span>
-                </div>
-                <div class="info">
-                    <span class="category">Computing</span>
-                    <h3>Laptop Sleeve</h3>
-                    <div class="stars">★★★★☆</div>
-                    <div class="price-row">
-                        <span class="price">$34</span>
-                    </div>
-                    <button class="add-btn">Add to Cart</button>
-                </div>
-            </div>
-
-        </div>
+    <!-- category filters -->
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="audio">Audio</button>
+      <button class="filter-btn" data-cat="wearable">Wearable</button>
+      <button class="filter-btn" data-cat="camera">Camera</button>
+      <button class="filter-btn" data-cat="accessories">Accessories</button>
     </div>
 
+    <!-- product grid -->
+    <section class="grid" id="grid">
+
+      <article class="product" data-name="pulse wireless earbuds" data-cat="audio">
+        <div class="thumb thumb-1">🎧</div>
+        <h3>Pulse Wireless Earbuds</h3>
+        <p class="price">$89</p>
+        <span class="tag">Audio</span>
+        <button class="add-btn">Add to Cart</button>
+      </article>
+
+      <article class="product" data-name="boom bluetooth speaker" data-cat="audio">
+        <div class="thumb thumb-2">🔊</div>
+        <h3>Boom Bluetooth Speaker</h3>
+        <p class="price">$59</p>
+        <span class="tag">Audio</span>
+        <button class="add-btn">Add to Cart</button>
+      </article>
+
+      <article class="product" data-name="fit smartwatch series 4" data-cat="wearable">
+        <div class="thumb thumb-3">⌚</div>
+        <h3>Fit Smartwatch S4</h3>
+        <p class="price">$199</p>
+        <span class="tag">Wearable</span>
+        <button class="add-btn">Add to Cart</button>
+      </article>
+
+      <article class="product" data-name="band fitness tracker" data-cat="wearable">
+        <div class="thumb thumb-4">📿</div>
+        <h3>Band Fitness Tracker</h3>
+        <p class="price">$49</p>
+        <span class="tag">Wearable</span>
+        <button class="add-btn">Add to Cart</button>
+      </article>
+
+      <article class="product" data-name="shot action cam 4k" data-cat="camera">
+        <div class="thumb thumb-5">📷</div>
+        <h3>Shot Action Cam 4K</h3>
+        <p class="price">$249</p>
+        <span class="tag">Camera</span>
+        <button class="add-btn">Add to Cart</button>
+      </article>
+
+      <article class="product out-of-stock" data-name="drone mini pro" data-cat="camera">
+        <div class="thumb thumb-6">🚁</div>
+        <h3>Drone Mini Pro</h3>
+        <p class="price">$329</p>
+        <span class="tag">Camera</span>
+        <div class="stock-label">Out of stock</div>
+        <button class="add-btn" disabled>Sold out</button>
+      </article>
+
+      <article class="product" data-name="charge usb-c hub" data-cat="accessories">
+        <div class="thumb thumb-7">🔌</div>
+        <h3>Charge USB-C Hub</h3>
+        <p class="price">$39</p>
+        <span class="tag">Accessories</span>
+        <button class="add-btn">Add to Cart</button>
+      </article>
+
+      <article class="product" data-name="glow rgb desk lamp" data-cat="accessories">
+        <div class="thumb thumb-8">💡</div>
+        <h3>Glow RGB Desk Lamp</h3>
+        <p class="price">$45</p>
+        <span class="tag">Accessories</span>
+        <button class="add-btn">Add to Cart</button>
+      </article>
+
+    </section>
+
+    <p class="empty-msg" id="empty-msg" hidden>No products match your search.</p>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 GadgetHub · Demo store by Bayu</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
