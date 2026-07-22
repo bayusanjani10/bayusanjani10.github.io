@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>💰 Tip Calculator</h1>
+            <p>Figure out the perfect tip</p>
+        </header>
+
+        <div class="calculator">
+
+            <div class="input-section">
+                <label for="bill">Bill Amount</label>
+                <div class="input-wrap">
+                    <span class="currency">$</span>
+                    <input type="number" id="bill" placeholder="0.00" value="50">
+                </div>
+            </div>
+
+            <div class="input-section">
+                <label>Tip Percentage</label>
+                <div class="tip-buttons">
+                    <button class="tip-btn" data-tip="10">10%</button>
+                    <button class="tip-btn active" data-tip="15">15%</button>
+                    <button class="tip-btn" data-tip="18">18%</button>
+                    <button class="tip-btn" data-tip="20">20%</button>
+                    <button class="tip-btn" data-tip="25">25%</button>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <label for="people">Split Between</label>
+                <div class="people-wrap">
+                    <button id="minus">−</button>
+                    <input type="number" id="people" value="1" min="1" readonly>
+                    <button id="plus">+</button>
+                </div>
+            </div>
+
+            <div class="result-area">
+                <div class="result-row">
+                    <span class="label">Tip Amount</span>
+                    <span class="amount" id="tip-amount">$0.00</span>
+                </div>
+                <div class="result-row">
+                    <span class="label">Total Bill</span>
+                    <span class="amount" id="total">$0.00</span>
+                </div>
+                <div class="result-row highlight">
+                    <span class="label">Per Person</span>
+                    <span class="amount big" id="per-person">$0.00</span>
+                </div>
+            </div>
+
+            <button id="reset" class="reset-btn">Reset</button>
+
+        </div>
+    </div>
+
+    <script>
+        // Get all the elements we need
+        var billInput = document.getElementById('bill');
+        var peopleInput = document.getElementById('people');
+        var tipBtns = document.querySelectorAll('.tip-btn');
+        var minusBtn = document.getElementById('minus');
+        var plusBtn = document.getElementById('plus');
+        var resetBtn = document.getElementById('reset');
+
+        var tipAmountEl = document.getElementById('tip-amount');
+        var totalEl = document.getElementById('total');
+        var perPersonEl = document.getElementById('per-person');
+
+        var currentTip = 15;
+
+        // Calculate and update the display
+        function calculate() {
+            var bill = parseFloat(billInput.value) || 0;
+            var people = parseInt(peopleInput.value) || 1;
+
+            var tip = bill * (currentTip / 100);
+            var total = bill + tip;
+            var perPerson = total / people;
+
+            tipAmountEl.textContent = '$' + tip.toFixed(2);
+            totalEl.textContent = '$' + total.toFixed(2);
+            perPersonEl.textContent = '$' + perPerson.toFixed(2);
+        }
+
+        // Tip button selection
+        tipBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                tipBtns.forEach(function(b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                currentTip = parseInt(btn.dataset.tip);
+                calculate();
+            });
+        });
+
+        // People counter
+        minusBtn.addEventListener('click', function() {
+            var current = parseInt(peopleInput.value) || 1;
+            if (current > 1) {
+                peopleInput.value = current - 1;
+                calculate();
+            }
+        });
+
+        plusBtn.addEventListener('click', function() {
+            var current = parseInt(peopleInput.value) || 1;
+            peopleInput.value = current + 1;
+            calculate();
+        });
+
+        // Live calculation when typing
+        billInput.addEventListener('input', calculate);
+
+        // Reset everything
+        resetBtn.addEventListener('click', function() {
+            billInput.value = '';
+            peopleInput.value = 1;
+            currentTip = 15;
+            tipBtns.forEach(function(b) { b.classList.remove('active'); });
+            document.querySelector('[data-tip="15"]').classList.add('active');
+            calculate();
+        });
+
+        // Run once on load
+        calculate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Should I Eat Tonight?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Hidden radio inputs for CSS-only interaction -->
+    <input type="radio" name="meal" id="pick-healthy">
+    <input type="radio" name="meal" id="pick-spicy">
+    <input type="radio" name="meal" id="pick-comfort">
+    <input type="radio" name="meal" id="pick-surprise">
+
+    <div class="wrapper">
+
+        <header>
+            <h1>What Should I Eat Tonight?</h1>
+            <p class="subtitle">Pick a mood and let's find your perfect meal</p>
+        </header>
+
+        <div class="cards">
+
+            <label for="pick-healthy" class="card card-healthy">
+                <span class="emoji">🥗</span>
+                <h2>Something Healthy</h2>
+                <p>Light, fresh and good for you</p>
+                <span class="btn">Choose This</span>
+            </label>
+
+            <label for="pick-spicy" class="card card-spicy">
+                <span class="emoji">🌶️</span>
+                <h2>Something Spicy</h2>
+                <p>Bring on the heat and flavor</p>
+                <span class="btn">Choose This</span>
+            </label>
+
+            <label for="pick-comfort" class="card card-comfort">
+                <span class="emoji">🍲</span>
+                <h2>Comfort Food</h2>
+                <p>Warm, cozy and satisfying</p>
+                <span class="btn">Choose This</span>
+            </label>
+
+            <label for="pick-surprise" class="card card-surprise">
+                <span class="emoji">🎲</span>
+                <h2>Surprise Me</h2>
+                <p>Let fate decide tonight</p>
+                <span class="btn">Choose This</span>
+            </label>
+
+        </div>
+
+        <!-- Result sections - toggled via CSS :checked -->
+        <div class="result result-healthy">
+            <div class="result-inner">
+                <span class="result-emoji">🥗</span>
+                <h2>Grilled Chicken Salad</h2>
+                <p>Fresh greens, tender grilled chicken, cherry tomatoes and a light vinaigrette.</p>
+            </div>
+        </div>
+
+        <div class="result result-spicy">
+            <div class="result-inner">
+                <span class="emoji">🍜</span>
+                <h2>Spicy Ramen</h2>
+                <p>Rich broth, chewy noodles, soft egg and a serious kick of chili oil.</p>
+            </div>
+        </div>
+
+        <div class="result result-comfort">
+            <div class="result-inner">
+                <span class="emoji">🧀</span>
+                <h2>Mac and Cheese</h2>
+                <p>Creamy cheddar sauce over elbow pasta with a crispy baked top.</p>
+            </div>
+        </div>
+
+        <div class="result result-surprise">
+            <div class="result-inner">
+                <span class="emoji">🌮</span>
+                <h2>Tacos</h2>
+                <p>Warm tortillas loaded with seasoned meat, salsa, lime and cilantro.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with care. Enjoy your meal! 🍽️</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

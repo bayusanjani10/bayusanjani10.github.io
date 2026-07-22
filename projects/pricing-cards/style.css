@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: #1a1a2e;
+}
+
+header p {
+    color: #666;
+    margin-top: 8px;
+}
+
+.toggle {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 40px;
+    background: #fff;
+    border-radius: 30px;
+    padding: 5px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.toggle span {
+    padding: 8px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.toggle span.active {
+    background: #4f46e5;
+    color: #fff;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 35px 28px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.card.popular {
+    border: 2px solid #4f46e5;
+    transform: scale(1.05);
+}
+
+.card.popular:hover {
+    transform: scale(1.05) translateY(-6px);
+}
+
+.badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #4f46e5;
+    color: #fff;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.price {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 5px;
+}
+
+.price span:first-child {
+    font-size: 1.2rem;
+    vertical-align: super;
+}
+
+.price span:last-child {
+    font-size: 1rem;
+    color: #999;
+    font-weight: 400;
+}
+
+.desc {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+}
+
+.card ul {
+    list-style: none;
+    margin-bottom: 28px;
+}
+
+.card ul li {
+    padding: 7px 0;
+    font-size: 0.92rem;
+    text-align: left;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.card ul li.muted {
+    color: #ccc;
+}
+
+.btn {
+    display: block;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.card .btn {
+    background: #f0f2f5;
+    color: #1a1a2e;
+}
+
+.card .btn:hover {
+    background: #e0e0e0;
+}
+
+.card.popular .btn {
+    background: #4f46e5;
+    color: #fff;
+}
+
+.card.popular .btn:hover {
+    background: #3b32d4;
+}
+
+@media (max-width: 768px) {
+    .cards {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .card.popular {
+        transform: none;
+    }
+
+    .card.popular:hover {
+        transform: translateY(-6px);
+    }
+
+    header h1 {
+        font-size: 1.7rem;
+    }
+}

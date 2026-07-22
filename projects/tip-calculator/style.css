@@ -1,0 +1,220 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+}
+
+header {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 2rem;
+}
+
+header p {
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.calculator {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.input-section {
+    margin-bottom: 22px;
+}
+
+.input-section label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.currency {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 1.1rem;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 13px 14px;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+    font-family: inherit;
+    background: #fafafa;
+}
+
+input[type="number"]:focus {
+    border-color: #667eea;
+    background: #fff;
+}
+
+.input-wrap input {
+    padding-left: 32px;
+}
+
+.tip-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.tip-btn {
+    flex: 1;
+    padding: 11px 0;
+    border: 2px solid #e8e8e8;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tip-btn:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.tip-btn.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: #fff;
+}
+
+.people-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.people-wrap input {
+    text-align: center;
+    flex: 1;
+}
+
+.people-wrap button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: #667eea;
+    color: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.people-wrap button:hover {
+    background: #5568d3;
+}
+
+.people-wrap button:active {
+    transform: scale(0.95);
+}
+
+.result-area {
+    background: #f8f9fa;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.result-row.highlight {
+    border-top: 2px dashed #ddd;
+    margin-top: 6px;
+    padding-top: 14px;
+}
+
+.result-row .label {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.result-row .amount {
+    font-weight: 700;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.result-row .amount.big {
+    font-size: 1.6rem;
+    color: #667eea;
+}
+
+.reset-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: #1a1a2e;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.reset-btn:hover {
+    background: #333;
+}
+
+.reset-btn:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 380px) {
+    .tip-buttons {
+        flex-wrap: wrap;
+    }
+
+    .tip-btn {
+        flex: 1 1 30%;
+    }
+}
